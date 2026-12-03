@@ -1,2 +1,28 @@
 # yusionlove
-yusionlove interactive mobile story
+
+`yusionlove` 是一个纯静态的模拟手机互动故事网站。网站文件位于 `site/`，不需要构建命令或服务器代码。
+
+## GitHub Pages
+
+- `site/index.html` 是首页。
+- 页面只使用相对路径，可在 `https://<用户名>.github.io/<仓库名>/` 子路径下运行。
+- `.github/workflows/pages.yml` 会在推送到 `main` 分支后自动发布。
+- 发布产物只包含 `site/`，不会上传本文件或其他交接记录。
+
+## 内容
+
+- 手机锁屏密码：`0405`
+- 可操作页面：KakaoTalk、Instagram 风格页、相册、电话。
+- 其他应用按当前需求显示为“仅作展示”。
+- 聊天文字根据提供的聊天截图顺序录入。
+- 相册图片只使用项目内已有素材，点击可放大。
+
+通话视频尚未提供。将视频命名为 `call.mp4` 并放到 `site/assets/` 后，接听页面会播放该视频，并在播放结束后返回主页。
+
+## 更新方法
+
+在本地修改 `site/` 中的文件，然后提交并推送到 `main` 分支。GitHub Actions 会自动更新 Pages。也可以在 GitHub 网页编辑文件并提交到 `main` 分支。
+
+## 隐私提醒
+
+`site/assets/` 中的聊天截图会随公开网页一起发布。如果仓库设为公开，这些素材也会在仓库中公开可见。不要向仓库提交访问令牌、密码、邮箱或其他私人凭据。

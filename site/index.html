@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081f2a">
+  <meta name="description" content="yusionlove 模拟手机故事网站">
+  <title>yusionlove</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="phone" id="phone" aria-label="得能勇志的模拟手机">
+      <div class="phone-hardware" aria-hidden="true"></div>
+      <div class="phone-screen" id="phoneScreen">
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time" id="statusTime">9:41</span>
+          <span class="status-island"></span>
+          <span class="status-icons">
+            <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 11h2V8H1v3Zm4 0h2V6H5v5Zm4 0h2V3H9v8Zm4 0h2V1h-2v10Z"/></svg>
+            <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 3h17l2 2v5H2V3Zm1 1.5v4h16.3V6.2l-1.2-1.2H3Z"/><path d="M21 5h1v3h-1z"/></svg>
+          </span>
+        </div>
+
+        <section class="screen lock-screen is-active" id="lockScreen" aria-label="锁屏">
+          <div class="lock-art" aria-hidden="true">
+            <span class="lock-orb lock-orb-one"></span>
+            <span class="lock-orb lock-orb-two"></span>
+            <span class="lock-orb lock-orb-three"></span>
+            <span class="lock-line lock-line-one"></span>
+            <span class="lock-line lock-line-two"></span>
+          </div>
+          <div class="lock-brand">yusionlove</div>
+          <div class="lock-clock" aria-live="polite">
+            <strong id="lockTime">9:41</strong>
+            <span id="lockDate">12月3日 星期四</span>
+          </div>
+          <div class="passcode-panel">
+            <div class="lock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10H7Zm2 0h6V7a3 3 0 0 0-6 0v3Z"/></svg>
+            </div>
+            <p class="passcode-title">输入密码</p>
+            <div class="passcode-dots" id="passcodeDots" aria-label="已输入 0 位">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="passcode-error" id="passcodeError" role="alert"></p>
+            <div class="keypad" id="keypad" aria-label="数字密码键盘">
+              <button type="button" data-key="1"><span>1</span></button>
+              <button type="button" data-key="2"><span>2</span><small>ABC</small></button>
+              <button type="button" data-key="3"><span>3</span><small>DEF</small></button>
+              <button type="button" data-key="4"><span>4</span><small>GHI</small></button>
+              <button type="button" data-key="5"><span>5</span><small>JKL</small></button>
+              <button type="button" data-key="6"><span>6</span><small>MNO</small></button>
+              <button type="button" data-key="7"><span>7</span><small>PQRS</small></button>
+              <button type="button" data-key="8"><span>8</span><small>TUV</small></button>
+              <button type="button" data-key="9"><span>9</span><small>WXYZ</small></button>
+              <button type="button" class="keypad-empty" tabindex="-1" aria-hidden="true"></button>
+              <button type="button" data-key="0"><span>0</span></button>
+              <button type="button" class="keypad-delete" data-action="delete" aria-label="删除一位">
+                <svg viewBox="0 0 24 24"><path d="m9 4 11 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9L2 12 9 4Zm1.8 2L4.6 12l6.2 6h9.8V6h-9.8Zm1.6 3.2L14.8 12l-2.4 2.8L13.8 16l2.4-2.8L18.6 16l1.4-1.2-2.4-2.8 2.4-2.8L18.6 8l-2.4 2.8L13.8 8l-1.4 1.2Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen home-screen" id="homeScreen" aria-label="手机主页" hidden>
+          <div class="home-wallpaper" aria-hidden="true">
+            <span class="home-sun"></span>
+            <span class="home-wave home-wave-one"></span>
+            <span class="home-wave home-wave-two"></span>
+          </div>
+          <div class="home-heading">
+            <span>yusionlove</span>
+            <strong>得能勇志</strong>
+          </div>
+          <div class="home-scroll" id="homeApps">
+            <div class="app-grid" aria-label="应用">
+              <button class="app-button" type="button" data-app="kakao">
+                <span class="app-icon icon-kakao">TALK</span><span class="app-name">KakaoTalk</span>
+              </button>
+              <button class="app-button" type="button" data-app="instagram">
+                <span class="app-icon icon-instagram"><i></i></span><span class="app-name">Instagram</span>
+              </button>
+              <button class="app-button" type="button" data-app="photos">
+                <span class="app-icon icon-photos"><i></i><b></b></span><span class="app-name">相册</span>
+              </button>
+              <button class="app-button" type="button" data-app="phone">
+                <span class="app-icon icon-phone">
+                  <svg viewBox="0 0 24 24"><path d="M7.4 3.2a2.2 2.2 0 0 1 3 .5l1.7 2.2a2.2 2.2 0 0 1-.2 2.9l-1 .9c.9 1.7 2.3 3.1 4 4l.9-1a2.2 2.2 0 0 1 2.9-.2l2.2 1.7a2.2 2.2 0 0 1 .5 3l-1.1 1.5a4 4 0 0 1-4.3 1.5C10.8 18.5 5.5 13.2 3.8 8a4 4 0 0 1 1.5-4.3l1.5-1.1.6.6Z"/></svg>
+                </span><span class="app-name">电话</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="line">
+                <span class="app-icon icon-line">LINE</span><span class="app-name">LINE</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="x">
+                <span class="app-icon icon-x">X</span><span class="app-name">X</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="youtube">
+                <span class="app-icon icon-youtube"><i></i></span><span class="app-name">YouTube</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="baemin">
+                <span class="app-icon icon-baemin">外卖</span><span class="app-name">外卖民族</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="naver">
+                <span class="app-icon icon-naver">N</span><span class="app-name">NAVER</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="chrome">
+                <span class="app-icon icon-chrome"><i></i></span><span class="app-name">Chrome</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="map">
+                <span class="app-icon icon-map"><i></i></span><span class="app-name">NAVER地图</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="papago">
+                <span class="app-icon icon-papago">P</span><span class="app-name">Papago</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="spotify">
+                <span class="app-icon icon-spotify"><i></i><b></b><em></em></span><span class="app-name">Spotify</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="kakaotalk">
+                <span class="app-icon icon-kakaotalk">K</span><span class="app-name">kakaotalk</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="duolingo">
+                <span class="app-icon icon-duolingo">D</span><span class="app-name">多邻国</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="royal">
+                <span class="app-icon icon-royal">RM</span><span class="app-name">Royal Match</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="cod">
+                <span class="app-icon icon-cod">COD</span><span class="app-name">使命召唤</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="weather">
+                <span class="app-icon icon-weather"><i></i></span><span class="app-name">天气</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="calendar">
+                <span class="app-icon icon-calendar"><b>3</b><i>12月</i></span><span class="app-name">日历</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="notes">
+                <span class="app-icon icon-notes"><i></i><b></b><em></em></span><span class="app-name">备忘录</span>
+              </button>
+              <button class="app-button app-display" type="button" data-app="clock">
+                <span class="app-icon icon-clock"><i></i><b></b></span><span class="app-name">时钟</span>
+              </button>
+            </div>
+          </div>
+          <div class="page-dots" aria-hidden="true"><span class="is-active"></span><span></span></div>
+          <nav class="dock" aria-label="底部应用">
+            <button class="dock-button icon-phone" type="button" data-app="phone" aria-label="电话">
+              <svg viewBox="0 0 24 24"><path d="M7.4 3.2a2.2 2.2 0 0 1 3 .5l1.7 2.2a2.2 2.2 0 0 1-.2 2.9l-1 .9c.9 1.7 2.3 3.1 4 4l.9-1a2.2 2.2 0 0 1 2.9-.2l2.2 1.7a2.2 2.2 0 0 1 .5 3l-1.1 1.5a4 4 0 0 1-4.3 1.5C10.8 18.5 5.5 13.2 3.8 8a4 4 0 0 1 1.5-4.3l1.5-1.1.6.6Z"/></svg>
+            </button>
+            <button class="dock-button icon-kakao" type="button" data-app="kakao" aria-label="KakaoTalk">TALK</button>
+            <button class="dock-button icon-safari" type="button" data-app="safari" aria-label="Safari"><i></i><b></b></button>
+            <button class="dock-button icon-photos" type="button" data-app="photos" aria-label="相册"><i></i><b></b></button>
+          </nav>
+        </section>
+
+        <section class="screen app-screen" id="appScreen" aria-label="应用页面" hidden>
+          <div class="app-host" id="appHost"></div>
+        </section>
+
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+    </section>
+    <p class="desktop-hint">在电脑上可模拟手机操作，在手机上会铺满屏幕</p>
+  </main>
+
+  <div class="media-viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-label="图片查看器" hidden>
+    <button class="viewer-close" id="viewerClose" type="button" aria-label="关闭图片">
+      <svg viewBox="0 0 24 24"><path d="m5.6 4.2 6.4 6.4 6.4-6.4 1.4 1.4-6.4 6.4 6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4 6.4-6.4-6.4-6.4 1.4-1.4Z"/></svg>
+    </button>
+    <img id="viewerImage" src="" alt="">
+    <p id="viewerCaption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
