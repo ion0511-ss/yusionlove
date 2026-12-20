@@ -14736,9 +14736,12 @@ function preloadDeferredMedia() {
     } catch {}
     window.setTimeout(() => {
       try {
-        const music = ensureMusicAudio();
-        music.preload = "auto";
-        music.load();
+        if (!document.querySelector(".music-player-page") &&
+            (!musicAudio || (musicAudio.paused && !musicAudio.ended && musicAudio.currentTime === 0))) {
+          const music = ensureMusicAudio();
+          music.preload = "auto";
+          music.load();
+        }
       } catch {}
     }, 1200);
   }, 500);
