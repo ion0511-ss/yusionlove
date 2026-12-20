@@ -7,6 +7,7 @@ const passcodeError = document.getElementById("passcodeError");
 const passcodePanel = document.querySelector(".passcode-panel");
 const mediaViewer = document.getElementById("mediaViewer");
 const viewerImage = document.getElementById("viewerImage");
+const viewerVideo = document.getElementById("viewerVideo");
 const viewerCaption = document.getElementById("viewerCaption");
 const statusTime = document.getElementById("statusTime");
 const lockTime = document.getElementById("lockTime");
@@ -24,6 +25,10 @@ let passcodeVisible = false;
 let currentScreen = "lock";
 let lastFocusedElement = null;
 let viewerObjectUrl = null;
+
+function embeddedImage(key, fallbackPath) {
+  return window.YUSION_EMBEDDED_ASSETS?.[key] || fallbackPath;
+}
 
 const personalPhotoSources = [
   "assets/photos/photo-01.jpg",
@@ -61,6 +66,37 @@ const personalPhotos = personalPhotoSources.map((src, index) => ({
 }));
 
 const photos = [...personalPhotos];
+
+const hiddenPhotoSources = Array.from({ length: 11 }, (_, index) => `assets/photos-hidden/hidden-${String(index + 1).padStart(2, "0")}.jpg`);
+const hiddenPhotos = [
+  ...hiddenPhotoSources.map((src, index) => ({
+    src,
+    thumb: src,
+    title: `禁止偷看 ${String(index + 1).padStart(2, "0")}`,
+    detail: "禁止偷看照片集",
+    caption: `禁止偷看 ${String(index + 1).padStart(2, "0")}`,
+  })),
+  {
+    src: "assets/photos-hidden/hidden-12.jpg",
+    thumb: "assets/photos-hidden/hidden-12.jpg",
+    title: "禁止偷看 12",
+    detail: "禁止偷看照片集",
+    caption: "禁止偷看 12",
+  },
+  {
+    src: "assets/photos-hidden/hidden-video.mp4",
+    thumb: "assets/photos-hidden/hidden-video-thumb.jpg",
+    title: "禁止偷看视频",
+    detail: "禁止偷看照片集",
+    caption: "禁止偷看视频",
+    type: "video",
+  },
+];
+const photoCollections = {
+  main: { name: "全部照片", photos },
+  hidden: { name: "禁止偷看", photos: hiddenPhotos },
+};
+let activePhotoCollection = "main";
 
 const appCatalog = {
   line: { name: "LINE", mark: "LINE", color: "#17c75b", note: "此页面目前仅作展示。" },
@@ -1118,6 +1154,16 @@ function setLandscapeMode() {
   phoneScreen.dataset.orientation = "portrait";
 }
 
+function setKakaoChatMode(enabled) {
+  appScreen.classList.toggle("kakao-chat-mode", enabled);
+  phoneScreen.classList.toggle("kakao-chat-mode", enabled);
+}
+
+function setLineChatMode(enabled) {
+  appScreen.classList.toggle("line-chat-mode", enabled);
+  phoneScreen.classList.toggle("line-chat-mode", enabled);
+}
+
 function showScreen(name) {
   if (name !== "app") stopAllMedia();
   currentScreen = name;
@@ -1141,6 +1187,8 @@ function showScreen(name) {
     setLandscapeMode(false);
     appHost.innerHTML = "";
     delete phoneScreen.dataset.appTheme;
+    setKakaoChatMode(false);
+    setLineChatMode(false);
     appScreen.classList.remove("kakao-splash-mode");
     appScreen.classList.remove("line-splash-mode");
     appScreen.classList.remove("naver-splash-mode");
@@ -1358,7 +1406,7 @@ function kakaoBottomNav(active) {
 function renderKakaoSplash() {
   phoneScreen.dataset.appTheme = "kakao-splash";
   appScreen.classList.add("kakao-splash-mode");
-  appHost.innerHTML = `<div class="kakao-splash-page"><img src="assets/kakao-splash.jpg" alt="KakaoTalk 启动画面"></div>`;
+  appHost.innerHTML = `<div class="kakao-splash-page"><img src="${embeddedImage("kakaoSplash", "assets/kakao-splash.jpg")}" alt="KakaoTalk 启动画面"></div>`;
   window.setTimeout(() => {
     if (appHost.querySelector(".kakao-splash-page")) {
       appScreen.classList.remove("kakao-splash-mode");
@@ -1368,6 +1416,7 @@ function renderKakaoSplash() {
 }
 
 function renderKakaoFriends() {
+  setKakaoChatMode(false);
   phoneScreen.dataset.appTheme = "light";
   const friends = ["元彬哥", "灿荣", "陸", "辽", "栽禧", "saku", "anton", "ryo"];
   appHost.innerHTML = `<div class="app-page kakao-friends-page">
@@ -1404,6 +1453,7 @@ function renderKakaoFriends() {
 }
 
 function renderKakaoChatList() {
+  setKakaoChatMode(false);
   phoneScreen.dataset.appTheme = "light";
   appHost.innerHTML = `<div class="app-page kakao-friends-page">
     <header class="kakao-friend-topbar">
@@ -1480,6 +1530,7 @@ function renderKakaoAd(id) {
 }
 
 function renderKakaoMore() {
+  setKakaoChatMode(false);
   phoneScreen.dataset.appTheme = "light";
   appHost.innerHTML = `<div class="app-page kakao-friends-page">
     <header class="kakao-friend-topbar"><h1>更多</h1></header>
@@ -1497,6 +1548,7 @@ function renderOtherChat(id) {
     renderKakaoChatList();
     return;
   }
+  setKakaoChatMode(true);
   phoneScreen.dataset.appTheme = "light";
   appHost.innerHTML = `<div class="app-page chat-page other-chat-page">
     <div class="topbar chat-topbar">
@@ -1926,6 +1978,7 @@ function createRecallLine(item, withBubble) {
 }
 
 function renderKakaoChat() {
+  setKakaoChatMode(true);
   phoneScreen.dataset.appTheme = "light";
   appHost.innerHTML = `<div class="app-page chat-page">
     <div class="topbar chat-topbar">
@@ -2261,9 +2314,10 @@ function lineActionIcon(type) {
 }
 
 function renderLineSplash() {
+  setLineChatMode(false);
   phoneScreen.dataset.appTheme = "line-splash";
   appScreen.classList.add("line-splash-mode");
-  appHost.innerHTML = `<div class="line-splash-page"><img src="assets/line-splash.jpg" alt="LINE"></div>`;
+  appHost.innerHTML = `<div class="line-splash-page"><img src="${embeddedImage("lineSplash", "assets/line-splash.jpg")}" alt="LINE"></div>`;
   window.setTimeout(() => {
     if (appHost.querySelector(".line-splash-page")) {
       appScreen.classList.remove("line-splash-mode");
@@ -2273,6 +2327,7 @@ function renderLineSplash() {
 }
 
 function renderLineHome() {
+  setLineChatMode(false);
   phoneScreen.dataset.appTheme = "light";
   appScreen.classList.remove("line-splash-mode");
   appHost.innerHTML = `<div class="app-page line-page">
@@ -2334,6 +2389,7 @@ function renderLineChat(id) {
     renderLineHome();
     return;
   }
+  setLineChatMode(true);
   appHost.innerHTML = `<div class="app-page line-chat-page">
     <header class="line-chat-header">
       <button class="icon-button" type="button" data-action="line-home" aria-label="返回 LINE 主页">${backIconSvg()}</button>
@@ -2382,7 +2438,7 @@ function renderLineChat(id) {
 function renderNaverSplash() {
   phoneScreen.dataset.appTheme = "light";
   appScreen.classList.add("naver-splash-mode");
-  appHost.innerHTML = `<div class="naver-splash-page"><img src="assets/naver-splash.png" alt="NAVER 启动画面"></div>`;
+  appHost.innerHTML = `<div class="naver-splash-page"><img src="${embeddedImage("naverSplash", "assets/naver-splash.png")}" alt="NAVER 启动画面"></div>`;
   window.setTimeout(() => {
     if (appHost.querySelector(".naver-splash-page")) {
       appScreen.classList.remove("naver-splash-mode");
@@ -2572,33 +2628,31 @@ function papagoCopySvg() {
 }
 
 function renderPhotos() {
-  appHost.innerHTML = `<div class="app-page gallery-page">
-    <div class="topbar gallery-head">
-      <button class="icon-button" type="button" data-action="home" aria-label="返回主页">${homeIconSvg()}</button>
-      <div>
-        <h1>照片</h1>
-        <p>最近项目</p>
+  phoneScreen.dataset.appTheme = "dark";
+  const collection = photoCollections[activePhotoCollection];
+  appHost.innerHTML = `<div class="gallery-v2-page">
+    <header class="gallery-v2-header">
+      <div class="gallery-v2-title-row">
+        <div><h1>图库</h1><p>2026年12月20日</p></div>
+        <span><button type="button" aria-label="筛选">≡</button><button type="button">选择</button></span>
       </div>
-      <span style="width:34px"></span>
-    </div>
-    <div class="scroll-body">
-      <section class="gallery-section">
-        <div class="gallery-section-head"><strong>我的照片</strong><span>${photos.length} 张</span></div>
-        <div class="gallery-grid">
-          ${photos.map((photo, index) => `
-            <button class="photo-card" type="button" data-action="view-photo" data-photo-index="${index}">
-              <img src="${photo.thumb || photo.src}" alt="${escapeHTML(photo.title)}" loading="lazy" decoding="async">
-              <strong>${escapeHTML(photo.title)}</strong>
-              <span>${escapeHTML(photo.detail)}</span>
-            </button>
-          `).join("")}
-        </div>
-      </section>
-      <div class="gallery-promo">
-        <strong>点击图片可放大</strong>
-        <p>查看器保留原图比例，不裁切边缘。当前相册收录本次上传的 24 张照片。</p>
+      <nav class="gallery-collection-tabs" aria-label="照片集">
+        <button class="${activePhotoCollection === "main" ? "is-active" : ""}" type="button" data-action="photo-collection" data-collection="main">全部照片 <b>${photos.length}</b></button>
+        <button class="${activePhotoCollection === "hidden" ? "is-active" : ""}" type="button" data-action="photo-collection" data-collection="hidden">禁止偷看 <b>${hiddenPhotos.length}</b></button>
+      </nav>
+    </header>
+    <div class="gallery-v2-scroll">
+      <div class="gallery-v2-grid">
+        ${collection.photos.map((photo, index) => `<button type="button" data-action="view-photo" data-photo-index="${index}" data-collection="${activePhotoCollection}" aria-label="${escapeHTML(photo.title)}">
+          <img src="${photo.thumb || photo.src}" alt="${escapeHTML(photo.title)}" loading="lazy" decoding="async">
+          ${photo.type === "video" ? '<span class="gallery-video-badge" aria-hidden="true"><i></i></span>' : ""}
+        </button>`).join("")}
       </div>
     </div>
+    <nav class="gallery-v2-bottom" aria-label="图库导航">
+      <button type="button" data-action="home" aria-label="返回主页">${homeIconSvg()}</button>
+      <span>年</span><span>月</span><strong>全部</strong><span>搜索</span>
+    </nav>
   </div>`;
 }
 
@@ -2607,7 +2661,7 @@ let instagramCommentOpen = false;
 function renderInstagramSplash() {
   phoneScreen.dataset.appTheme = "instagram-splash";
   appScreen.classList.add("instagram-splash-mode");
-  appHost.innerHTML = `<div class="instagram-splash-page"><img src="assets/instagram/splash.jpg" alt="Instagram"></div>`;
+  appHost.innerHTML = `<div class="instagram-splash-page"><img src="${embeddedImage("instagramSplash", "assets/instagram/splash.jpg")}" alt="Instagram"></div>`;
   window.setTimeout(() => {
     if (appHost.querySelector(".instagram-splash-page")) {
       appScreen.classList.remove("instagram-splash-mode");
@@ -3007,12 +3061,6 @@ function stopAllMedia() {
   document.querySelectorAll(".call-pause-button.is-playing").forEach((button) => {
     button.classList.remove("is-playing");
   });
-  if (musicAudio) {
-    musicAudio.pause();
-    try {
-      musicAudio.currentTime = 0;
-    } catch {}
-  }
   if (wuCallAudio) {
     wuCallAudio.pause();
     try {
@@ -3141,6 +3189,182 @@ function answerSvg() {
   return '<svg viewBox="0 0 24 24"><path d="M7.4 3.2a2.2 2.2 0 0 1 3 .5l1.7 2.2a2.2 2.2 0 0 1-.2 2.9l-1 .9c.9 1.7 2.3 3.1 4 4l.9-1a2.2 2.2 0 0 1 2.9-.2l2.2 1.7a2.2 2.2 0 0 1 .5 3l-1.1 1.5a4 4 0 0 1-4.3 1.5C10.8 18.5 5.5 13.2 3.8 8a4 4 0 0 1 1.5-4.3l1.5-1.1.6.6Z"/></svg>';
 }
 
+function renderWeather() {
+  phoneScreen.dataset.appTheme = "dark";
+  const now = new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  const cities = [
+    { name: "首尔", tag: "我的位置 · 家", temp: 18, condition: "多云", high: 21, low: 15 },
+    { name: "东京", tag: now, temp: 17, condition: "晴间多云", high: 20, low: 13 },
+    { name: "木浦", tag: now, temp: 16, condition: "多云", high: 19, low: 12 },
+  ];
+  appHost.innerHTML = `<div class="weather-page">
+    <header class="weather-header"><h1>天气</h1><button type="button" aria-label="更多">···</button></header>
+    <div class="weather-city-list">
+      ${cities.map((city) => `<article class="weather-city-card">
+        <div class="weather-city-main">
+          <div><h2>${city.name}</h2><p>${city.tag}</p></div>
+          <strong>${city.temp}°</strong>
+        </div>
+        <div class="weather-city-footer"><span>${city.condition}</span><span>最高 ${city.high}°　最低 ${city.low}°</span></div>
+      </article>`).join("")}
+    </div>
+    <p class="weather-source">进一步了解天气数据和地图数据</p>
+    <div class="weather-search"><span>搜索城市或机场</span><i>搜</i></div>
+  </div>`;
+}
+
+const calendarEvents = {
+  "2026-12-05": { short: "和哥哥约会", title: "和哥哥约会", detail: "21:00 - 22:00" },
+  "2026-12-12": { short: "双人舞开场", title: "和哥哥双人舞开场", detail: "今晚一起登台" },
+  "2026-12-15": { short: "约会播出", title: "约会播出", detail: "穿着哥买的睡衣一起看" },
+  "2026-12-25": { short: "圣诞节", title: "圣诞节", detail: "圣诞约会gogo" },
+};
+
+function renderCalendar() {
+  phoneScreen.dataset.appTheme = "light";
+  const offset = 2;
+  const days = Array.from({ length: 31 }, (_, index) => {
+    const day = index + 1;
+    const key = `2026-12-${String(day).padStart(2, "0")}`;
+    const event = calendarEvents[key];
+    return `<button class="calendar-day ${event ? "has-event" : ""}" type="button" ${event ? `data-action="calendar-day" data-date="${key}"` : "disabled"}>
+      <strong>${day}</strong>${event ? `<i></i><span>${event.short}</span>` : ""}
+    </button>`;
+  }).join("");
+  appHost.innerHTML = `<div class="calendar-page">
+    <header class="calendar-header">
+      <button class="calendar-year-pill" type="button">‹ 2026年</button>
+      <span class="calendar-tools"><i>≡</i><i>搜索</i><i>＋</i></span>
+    </header>
+    <h1>十二月</h1>
+    <div class="calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="calendar-grid">${`<span class="calendar-empty"></span>`.repeat(offset)}${days}</div>
+    <div class="calendar-bottom"><button type="button" data-action="calendar-today">今天</button><span>月视图 · 2026</span></div>
+  </div>`;
+}
+
+function renderCalendarDay(dateKey) {
+  const event = calendarEvents[dateKey] || calendarEvents["2026-12-05"];
+  const safeDate = calendarEvents[dateKey] ? dateKey : "2026-12-05";
+  const [year, month, day] = safeDate.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  const weekStart = new Date(year, month - 1, day - date.getDay());
+  const week = Array.from({ length: 7 }, (_, index) => {
+    const current = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + index);
+    const isSelected = current.getFullYear() === year && current.getMonth() === month - 1 && current.getDate() === day;
+    return `<span class="${isSelected ? "is-selected" : ""}"><strong>${current.getDate()}</strong><small>${["日", "一", "二", "三", "四", "五", "六"][index]}</small></span>`;
+  }).join("");
+  const hours = ["14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00", "00:00"];
+  appHost.innerHTML = `<div class="calendar-day-page">
+    <header class="calendar-header">
+      <button class="calendar-year-pill" type="button" data-action="calendar-today">‹ 十二月</button>
+      <span class="calendar-tools"><i>≡</i><i>搜索</i><i>＋</i></span>
+    </header>
+    <div class="calendar-week-strip">${week}</div>
+    <div class="calendar-selected-heading"><h1>${year}年${month}月${day}日 - ${weekdays[date.getDay()]}</h1><p>${event.title}</p></div>
+    <div class="calendar-timeline">
+      ${hours.map((hour) => `<div class="calendar-hour"><span>${hour}</span><i></i></div>${hour === "21:00" ? `<article class="calendar-event-card"><strong>${event.title}</strong><span>${event.detail}</span></article>` : ""}`).join("")}
+    </div>
+    <div class="calendar-bottom"><button type="button" data-action="calendar-today">今天</button><span>日视图</span></div>
+  </div>`;
+}
+
+const baeminOrders = [
+  { id: "mega", name: "Mega咖啡", mark: "M", color: "#f4cf27", date: "12月18日", items: ["冰美式", "桃子冰茶"] },
+  { id: "ringo", name: "Ringo咖啡｜甜品", mark: "R", color: "#ec6e76", date: "12月15日", items: ["草莓蛋白霜卷 × 2"] },
+  { id: "bhc", name: "BHC炸鸡", mark: "BHC", color: "#d94a32", date: "12月12日", items: ["蒜香味炸鸡", "芝士球"] },
+  { id: "cu", name: "CU便利店", mark: "CU", color: "#7b55b6", date: "12月8日", items: ["农心牌辛拉面 × 2", "三养火鸡面 × 2"] },
+  { id: "gongcha", name: "贡茶", mark: "贡", color: "#4b3830", date: "12月5日", items: ["黑糖珍珠奶茶"] },
+];
+
+function renderBaeminHome() {
+  phoneScreen.dataset.appTheme = "light";
+  const primaryCategories = [
+    ["中餐", `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="13" fill="#e8d3b5"/><path d="M8 23c4-8 28-8 32 0-3 10-29 10-32 0Z" fill="#f3e6d3"/><path d="M13 18c7 4 15 4 22 0" fill="none" stroke="#7b4a2d" stroke-width="4"/><path d="m16 17 19-8M11 22l27-14" stroke="#6b4a2c" stroke-width="2"/></svg>`],
+    ["咖啡", `<svg viewBox="0 0 48 48"><path d="M13 12h25l-4 27H17l-4-27Z" fill="#d8ad7e"/><path d="M16 17h20l-3 19H18l-2-19Z" fill="#7a4a31"/><path d="M21 12 30 4" stroke="#8b6044" stroke-width="3"/></svg>`],
+    ["鸡肉", `<svg viewBox="0 0 48 48"><path d="M17 14c8-9 22-2 19 9-4 3-7 7-9 13-4 6-12 3-10-5 1-5-4-8 0-17Z" fill="#d99735"/><path d="m35 34 7 5" stroke="#f0e3ce" stroke-width="5" stroke-linecap="round"/></svg>`],
+    ["炖汤", `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="18" ry="13" fill="#482b23"/><ellipse cx="24" cy="23" rx="14" ry="9" fill="#bf5438"/><circle cx="19" cy="22" r="3" fill="#f0cf6f"/><circle cx="29" cy="25" r="3" fill="#d8d3a3"/></svg>`],
+    ["快餐", `<svg viewBox="0 0 48 48"><path d="M10 21c2-10 26-10 28 0H10Z" fill="#e4a238"/><rect x="9" y="22" width="30" height="6" rx="3" fill="#5b8b40"/><rect x="10" y="29" width="28" height="8" rx="4" fill="#d98f3b"/></svg>`],
+  ];
+  const promoCategories = [
+    ["Discount", "8000韩元", "#f4d842"],
+    ["薄荷星", "星", "#47cabb"],
+    ["一碗", "一碗", "#8b86db"],
+    ["自取", "取", "#60c7bb"],
+    ["披萨", "披萨", "#df3f3e"],
+  ];
+  appHost.innerHTML = `<div class="baemin-page baemin-home-page baemin-home-v3">
+    <div class="baemin-hero-v3">
+      <div class="baemin-search-v3"><span>今天想吃点什么？</span><i>搜</i></div>
+      <div class="baemin-promo-v3">
+        <h1>Baemin Club 开始！<br>现在领取吧</h1>
+        <button type="button" data-action="baemin-orders">查看优惠 ›</button>
+        <div class="baemin-club-art" aria-hidden="true">
+          <span class="baemin-card-shape"><i>＊</i></span>
+          <svg viewBox="0 0 70 80"><path d="M27 34c-11-5-15-17-7-23 5-3 10 1 12 8 1-14 13-16 17-6 3 8-2 17-7 23 11 2 19 13 15 27-5 19-38 19-43 0-3-11 2-25 13-29Z" fill="#fff"/><circle cx="27" cy="35" r="2" fill="#65c8c2"/><circle cx="43" cy="35" r="2" fill="#65c8c2"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="baemin-sheet-v3">
+      <div class="baemin-season-pill">秋夕特惠</div>
+      <nav class="baemin-category-tabs baemin-category-tabs-v3">
+        <button class="is-active" type="button">外卖</button><button type="button">自取</button><button type="button">购物</button><button type="button">送礼</button><button type="button">查看全部优惠</button>
+      </nav>
+      <div class="baemin-primary-grid">
+        ${primaryCategories.map(([label, svg]) => `<button type="button"><i>${svg}</i><span>${label}</span></button>`).join("")}
+      </div>
+      <div class="baemin-promo-grid">
+        ${promoCategories.map(([label, text, color]) => `<button type="button"><i style="background:${color}">${text}</i><span>${label}</span></button>`).join("")}
+      </div>
+      <button class="baemin-more-v3" type="button" data-action="baemin-orders">在外卖中查看更多 ›</button>
+      <div class="baemin-store-v3">
+        ${[["B Mart","#45c9bb","配送费0元"],["CU","#7b53b3","配送费优惠"],["GS25","#3976d2",""],["E-mart","#ebc62d","最高7千韩元"],["秋夕礼物","#e7bfa1",""]].map(([name,color,badge]) => `<span>${badge ? `<em>${badge}</em>` : ""}<i style="background:${color}">${name.slice(0,1)}</i><small>${name}</small></span>`).join("")}
+      </div>
+      <button class="baemin-countdown-v3" type="button" data-action="baemin-orders">
+        <span>再过15分钟，5,000韩元优惠将消失</span><b>01:21</b><i>×</i>
+      </button>
+    </div>
+    <nav class="baemin-bottom-nav baemin-bottom-v3">
+      <button class="is-active" type="button"><span>首</span><small>首页</small></button>
+      <button type="button"><span>鲜</span><small>生鲜购物</small></button>
+      <button type="button"><span>藏</span><small>收藏</small></button>
+      <button type="button" data-action="baemin-orders"><span>单</span><small>订单记录</small></button>
+      <button type="button"><span>我</span><small>我的Baemin</small></button>
+    </nav>
+  </div>`;
+}
+
+function renderBaeminOrders() {
+  phoneScreen.dataset.appTheme = "light";
+  appHost.innerHTML = `<div class="baemin-page baemin-orders-page">
+    <header class="baemin-orders-header"><button type="button" data-action="baemin-home">‹</button><h1>订单历史</h1><span>购物车</span></header>
+    <div class="baemin-order-tabs"><strong>外卖·自取</strong><span>购物</span></div>
+    <div class="baemin-filters"><span>搜索</span><span>查询期间⌄</span><span>订单状态·信息⌄</span></div>
+    <div class="baemin-order-list">
+      ${baeminOrders.map((order) => `<button class="baemin-order-card" type="button" data-action="baemin-order" data-order-id="${order.id}">
+        <div class="baemin-order-top"><i style="background:${order.color}">${order.mark}</i><span><strong>${order.name}</strong><small>${order.date}</small></span><em>订单详情</em></div>
+        <p>${order.items.join(" · ")}</p>
+        <div class="baemin-order-status"><span>订单已完成</span><b>查看详情 ›</b></div>
+      </button>`).join("")}
+    </div>
+  </div>`;
+}
+
+function renderBaeminOrderDetail(orderId) {
+  const order = baeminOrders.find((item) => item.id === orderId) || baeminOrders[0];
+  appHost.innerHTML = `<div class="baemin-page baemin-order-detail">
+    <header class="baemin-orders-header"><button type="button" data-action="baemin-orders">‹</button><h1>订单详情</h1><span></span></header>
+    <div class="baemin-detail-card">
+      <i style="background:${order.color}">${order.mark}</i>
+      <h2>${order.name}</h2>
+      <p>${order.date} · 订单已完成</p>
+      <ul>${order.items.map((item) => `<li><span>${item}</span><em>已购买</em></li>`).join("")}</ul>
+      <button type="button" data-action="baemin-orders">返回订单历史</button>
+    </div>
+  </div>`;
+}
+
 const smsConversations = [
   {
     id: "sion",
@@ -3157,6 +3381,46 @@ const smsConversations = [
     avatar: "",
     time: "昨天",
     preview: "您好~他人为您下单的【贡茶】黑糖波波奶茶和麻辣香锅已送达指定地点，请尽快取餐~",
+  },
+  {
+    id: "cj",
+    name: "CJ大韩通运",
+    subtitle: "快递",
+    avatar: "",
+    time: "近期",
+    preview: "您的网购包裹已送达。快递员已将包裹放在指定位置，请及时确认。",
+  },
+  {
+    id: "sk",
+    name: "SK电信",
+    subtitle: "通信",
+    avatar: "",
+    time: "近期",
+    preview: "尊敬的客户，您的手机话费即将到期，请尽快完成缴费。",
+  },
+  {
+    id: "musinsa",
+    name: "MUSINSA",
+    subtitle: "购物",
+    avatar: "",
+    time: "近期",
+    preview: "您购物车里的商品还未结算。优惠即将结束，请尽快确认并完成购买。",
+  },
+  {
+    id: "nonfiction",
+    name: "NONFICTION",
+    subtitle: "购物",
+    avatar: "",
+    time: "近期",
+    preview: "您浏览的商品“foget me not”已下单成功，感谢您的光临。",
+  },
+  {
+    id: "chrome-hearts",
+    name: "Chrome Hearts Official",
+    subtitle: "购物",
+    avatar: "",
+    time: "近期",
+    preview: "感谢您下单商品“BOXER BRIEF-SHORTS”，请确认地址无误。",
   },
 ];
 
@@ -3192,6 +3456,36 @@ const smsMessagesByConversation = {
     {
       from: "delivery",
       text: "您好~他人为您下单的【贡茶】黑糖波波奶茶和麻辣香锅已送达指定地点，请尽快取餐~",
+    },
+  ],
+  cj: [
+    {
+      from: "cj",
+      text: "您的网购包裹已送达。快递员已将包裹放在指定位置，请及时确认。如有问题，请联系快递员。",
+    },
+  ],
+  sk: [
+    {
+      from: "sk",
+      text: "尊敬的客户，您的手机话费即将到期，请尽快完成缴费，以免影响正常使用。",
+    },
+  ],
+  musinsa: [
+    {
+      from: "musinsa",
+      text: "您购物车里的商品还未结算。优惠即将结束，喜欢的单品可能售罄，请尽快确认并完成购买。",
+    },
+  ],
+  nonfiction: [
+    {
+      from: "nonfiction",
+      text: "NONFICTION官网提醒您，您浏览的商品“foget me not”已下单成功，感谢您的光临，我们会尽快为您发货~",
+    },
+  ],
+  "chrome-hearts": [
+    {
+      from: "chrome-hearts",
+      text: "感谢您下单商品“BOXER BRIEF-SHORTS”，请确认地址无误。",
     },
   ],
 };
@@ -3570,7 +3864,7 @@ function renderOverwatchSplash() {
   setLandscapeMode(true);
   phoneScreen.dataset.appTheme = "overwatch-splash";
   appScreen.classList.add("overwatch-splash-mode");
-  appHost.innerHTML = `<div class="overwatch-splash-page"><img src="assets/overwatch/splash.jpg" alt="守望先锋启动画面"></div>`;
+  appHost.innerHTML = `<div class="overwatch-splash-page"><img src="${embeddedImage("overwatchSplash", "assets/overwatch/splash.jpg")}" alt="守望先锋启动画面"></div>`;
   overwatchStartupTimer = window.setTimeout(() => {
     if (appHost.querySelector(".overwatch-splash-page")) {
       appScreen.classList.remove("overwatch-splash-mode");
@@ -3596,6 +3890,7 @@ function renderOverwatchGameplay() {
   </div>`;
   const video = document.getElementById("overwatchGameplayVideo");
   overwatchVideo = video;
+  video.muted = true;
   let bannerShown = false;
   const showBanner = () => {
     if (bannerShown || !appHost.querySelector(".overwatch-game-page")) return;
@@ -3895,7 +4190,7 @@ function youtubeIcon(type) {
 function renderYoutubeSplash() {
   phoneScreen.dataset.appTheme = "youtube-splash";
   appScreen.classList.add("youtube-splash-mode");
-  appHost.innerHTML = `<div class="youtube-splash-page"><img src="assets/youtube/startup.jpg" alt="YouTube 启动画面"></div>`;
+  appHost.innerHTML = `<div class="youtube-splash-page"><img src="${embeddedImage("youtubeSplash", "assets/youtube/startup.jpg")}" alt="YouTube 启动画面"></div>`;
   window.setTimeout(() => {
     if (appHost.querySelector(".youtube-splash-page")) {
       appScreen.classList.remove("youtube-splash-mode");
@@ -4091,6 +4386,8 @@ function renderDisplayApp(key) {
 
 function openApp(key) {
   stopAllMedia();
+  setKakaoChatMode(false);
+  setLineChatMode(false);
   appScreen.classList.remove("kakao-splash-mode");
   appScreen.classList.remove("line-splash-mode");
   appScreen.classList.remove("naver-splash-mode");
@@ -4114,11 +4411,18 @@ function openApp(key) {
     papagoDrawerOpen = false;
     renderPapago();
   } else if (key === "photos") {
+    activePhotoCollection = "main";
     renderPhotos();
+  } else if (key === "weather") {
+    renderWeather();
+  } else if (key === "calendar") {
+    renderCalendar();
+  } else if (key === "baemin") {
+    renderBaeminHome();
   } else if (key === "messages") {
     renderMessagesList();
   } else if (key === "music") {
-    musicCurrentSong = null;
+    musicCurrentSong = musicAudio && !musicAudio.ended ? "gold-dust" : null;
     musicView = "library";
     renderMusicLibrary();
   } else if (key === "overwatch") {
@@ -4142,16 +4446,33 @@ document.querySelectorAll("[data-app]").forEach((button) => {
   button.addEventListener("click", () => openApp(button.dataset.app));
 });
 
-async function openViewer(index) {
-  const photo = photos[index];
+async function openViewer(index, collectionName = activePhotoCollection) {
+  const collection = photoCollections[collectionName] || photoCollections.main;
+  const photo = collection.photos[index];
   if (!photo) return;
   lastFocusedElement = document.activeElement;
+  viewerVideo.pause();
+  viewerVideo.removeAttribute("src");
+  viewerVideo.hidden = true;
   if (viewerObjectUrl) {
     URL.revokeObjectURL(viewerObjectUrl);
     viewerObjectUrl = null;
   }
+  if (photo.type === "video") {
+    viewerImage.hidden = true;
+    viewerImage.src = "";
+    viewerVideo.src = photo.src;
+    viewerVideo.poster = photo.thumb || "";
+    viewerVideo.hidden = false;
+    viewerCaption.textContent = photo.caption;
+    mediaViewer.hidden = false;
+    document.getElementById("viewerClose").focus();
+    viewerVideo.play().catch(() => {});
+    return;
+  }
+  viewerImage.hidden = false;
   viewerImage.src = photo.thumb || photo.src;
-  viewerImage.alt = photo.title + "聊天截图";
+  viewerImage.alt = photo.title + "放大查看";
   viewerCaption.textContent = photo.caption;
   mediaViewer.hidden = false;
   document.getElementById("viewerClose").focus();
@@ -4168,6 +4489,10 @@ async function openViewer(index) {
 function closeViewer() {
   mediaViewer.hidden = true;
   viewerImage.src = "";
+  viewerVideo.pause();
+  viewerVideo.removeAttribute("src");
+  viewerVideo.load();
+  viewerVideo.hidden = true;
   if (viewerObjectUrl) {
     URL.revokeObjectURL(viewerObjectUrl);
     viewerObjectUrl = null;
@@ -4295,8 +4620,21 @@ document.addEventListener("click", (event) => {
     renderKakaoChat();
   } else if (action === "photos") {
     renderPhotos();
+  } else if (action === "photo-collection") {
+    activePhotoCollection = actionTarget.dataset.collection === "hidden" ? "hidden" : "main";
+    renderPhotos();
   } else if (action === "view-photo") {
-    openViewer(Number(actionTarget.dataset.photoIndex));
+    openViewer(Number(actionTarget.dataset.photoIndex), actionTarget.dataset.collection || activePhotoCollection);
+  } else if (action === "calendar-day") {
+    renderCalendarDay(actionTarget.dataset.date);
+  } else if (action === "calendar-today") {
+    renderCalendar();
+  } else if (action === "baemin-orders") {
+    renderBaeminOrders();
+  } else if (action === "baemin-home") {
+    renderBaeminHome();
+  } else if (action === "baemin-order") {
+    renderBaeminOrderDetail(actionTarget.dataset.orderId);
   } else if (action === "phone-tab") {
     phoneSelectedContact = null;
     phoneDialError = false;
@@ -4401,8 +4739,27 @@ function escapeHTML(value) {
     .replaceAll("'", "&#039;");
 }
 
+function preloadDeferredMedia() {
+  const connection = navigator.connection;
+  if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "")) return;
+  window.setTimeout(() => {
+    try {
+      const music = ensureMusicAudio();
+      music.preload = "auto";
+      music.load();
+    } catch {}
+    try {
+      const callAudio = ensureWuCallAudio();
+      callAudio.preload = "auto";
+      callAudio.load();
+    } catch {}
+  }, 500);
+}
+
 updateClock();
 window.setInterval(updateClock, 10000);
 updatePasscodeDots();
 setupHomePager();
 showScreen("lock");
+if (document.readyState === "complete") preloadDeferredMedia();
+else window.addEventListener("load", preloadDeferredMedia, { once: true });

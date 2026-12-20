@@ -26,7 +26,7 @@
         </div>
 
         <section class="screen lock-screen is-active" id="lockScreen" aria-label="iPhone 锁屏">
-          <img class="lock-wallpaper-image" src="assets/lock-wallpaper.jpg" alt="">
+          <img class="lock-wallpaper-image" data-yusion-asset="lockWallpaper" alt="">
           <div class="lock-home-view" id="lockHomeView">
             <button class="lock-time-button" type="button" data-action="show-passcode" aria-label="进入密码界面">
               <strong id="lockTime">9:41</strong>
@@ -69,9 +69,9 @@
         </section>
 
         <section class="screen home-screen" id="homeScreen" aria-label="iPhone 手机主页" hidden>
-          <img class="home-wallpaper-image" src="assets/home-wallpaper.jpg" alt="">
+          <img class="home-wallpaper-image" data-yusion-asset="homeWallpaper" alt="">
           <div class="home-widgets">
-            <div class="ios-widget weather-widget">
+            <button class="ios-widget weather-widget" type="button" data-app="weather" aria-label="打开天气">
               <div>
                 <span class="widget-location">首尔</span>
                 <strong>18°</strong>
@@ -79,7 +79,7 @@
               </div>
               <div class="widget-weather-symbol"><i></i><b></b></div>
               <footer>最高 21°　最低 15°</footer>
-            </div>
+            </button>
             <button class="ios-widget notes-widget" type="button" data-app="notes" aria-label="打开备忘录">
               <div class="notes-widget-head"><span>备忘录</span><small>今天</small></div>
               <h2>待办</h2>
@@ -90,28 +90,34 @@
             <section class="home-page" aria-label="第一页应用">
               <div class="app-grid ios-app-grid">
                 <button class="app-button" type="button" data-app="kakao">
-                  <img class="app-icon app-icon-image" src="assets/icons/kakaotalk.jpg" alt=""><span class="app-name">KakaoTalk</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconKakao" alt=""><span class="app-name">KakaoTalk</span>
                 </button>
                 <button class="app-button" type="button" data-app="line">
-                  <img class="app-icon app-icon-image" src="assets/icons/line.jpg" alt=""><span class="app-name">LINE</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconLine" alt=""><span class="app-name">LINE</span>
                 </button>
                 <button class="app-button" type="button" data-app="instagram">
-                  <img class="app-icon app-icon-image" src="assets/icons/instagram.jpg" alt=""><span class="app-name">Instagram</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconInstagram" alt=""><span class="app-name">Instagram</span>
                 </button>
                 <button class="app-button" type="button" data-app="photos">
-                  <img class="app-icon app-icon-image" src="assets/photos-app.jpg" alt=""><span class="app-name">照片</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconPhotos" alt=""><span class="app-name">照片</span>
                 </button>
                 <button class="app-button" type="button" data-app="naver">
-                  <img class="app-icon app-icon-image" src="assets/icons/naver.jpg" alt=""><span class="app-name">NAVER</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconNaver" alt=""><span class="app-name">NAVER</span>
                 </button>
                 <button class="app-button" type="button" data-app="youtube">
-                  <img class="app-icon app-icon-image" src="assets/icons/youtube.jpg" alt=""><span class="app-name">YouTube</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconYouTube" alt=""><span class="app-name">YouTube</span>
                 </button>
                 <button class="app-button" type="button" data-app="papago">
-                  <img class="app-icon app-icon-image" src="assets/icons/papago.jpg" alt=""><span class="app-name">Papago</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconPapago" alt=""><span class="app-name">Papago</span>
                 </button>
                 <button class="app-button" type="button" data-app="overwatch">
-                  <img class="app-icon app-icon-image" src="assets/overwatch/icon.jpg" alt=""><span class="app-name">守望先锋</span>
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconOverwatch" alt=""><span class="app-name">守望先锋</span>
+                </button>
+                <button class="app-button" type="button" data-app="calendar">
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconCalendar" alt=""><span class="app-name">日历</span>
+                </button>
+                <button class="app-button" type="button" data-app="baemin">
+                  <img class="app-icon app-icon-image" data-yusion-asset="iconBaemin" alt=""><span class="app-name">外卖民族</span>
                 </button>
               </div>
             </section>
@@ -121,16 +127,16 @@
           </div>
           <nav class="dock ios-dock" aria-label="底部应用">
             <button class="dock-button" type="button" data-app="photos" aria-label="相机">
-              <img src="assets/icons/camera.jpg" alt="">
+              <img data-yusion-asset="dockCamera" alt="">
             </button>
             <button class="dock-button" type="button" data-app="phone" aria-label="电话">
-              <img src="assets/icons/phone.jpg" alt="">
+              <img data-yusion-asset="dockPhone" alt="">
             </button>
             <button class="dock-button" type="button" data-app="messages" aria-label="短信">
-              <img src="assets/icons/messages.jpg" alt="">
+              <img data-yusion-asset="dockMessages" alt="">
             </button>
             <button class="dock-button" type="button" data-app="music" aria-label="音乐">
-              <img src="assets/icons/music.jpg" alt="">
+              <img data-yusion-asset="dockMusic" alt="">
             </button>
           </nav>
         </section>
@@ -150,9 +156,11 @@
       <svg viewBox="0 0 24 24"><path d="m5.6 4.2 6.4 6.4 6.4-6.4 1.4 1.4-6.4 6.4 6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4 6.4-6.4-6.4-6.4 1.4-1.4Z"/></svg>
     </button>
     <img id="viewerImage" src="" alt="">
+    <video id="viewerVideo" controls playsinline preload="auto" hidden></video>
     <p id="viewerCaption"></p>
   </div>
 
-  <script src="app.js"></script>
+  <script defer src="assets/embedded-media.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>

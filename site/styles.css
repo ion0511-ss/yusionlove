@@ -1597,6 +1597,14 @@ button {
   background: #9fb6df;
 }
 
+.app-screen.line-chat-mode {
+  background: #9fb6df;
+}
+
+.phone-screen.line-chat-mode .status-island {
+  display: none;
+}
+
 .line-chat-header {
   height: 65px;
   flex: 0 0 auto;
@@ -4531,6 +4539,14 @@ button.naver-search-row span {
 
 .chat-page {
   background: var(--kakao-bg);
+}
+
+.app-screen.kakao-chat-mode {
+  background: var(--kakao-bg);
+}
+
+.phone-screen.kakao-chat-mode .status-island {
+  display: none;
 }
 
 .chat-topbar {
@@ -8529,4 +8545,1277 @@ button.naver-search-row span {
   color: #292c2e;
   font-size: 13px;
   line-height: 1.5;
+}
+
+/* Weather, Calendar, Baemin and new Photos library */
+.weather-widget {
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.weather-page {
+  position: relative;
+  height: 100%;
+  padding: 18px 12px 70px;
+  overflow-y: auto;
+  color: #fff;
+  background: #101320;
+}
+
+.weather-header {
+  height: 54px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.weather-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.weather-header button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  color: #fff;
+  background: #2a2d3b;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.weather-city-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weather-city-card {
+  min-height: 128px;
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #1c2131;
+}
+
+.weather-city-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weather-city-main h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+}
+
+.weather-city-main p {
+  margin: 4px 0 0;
+  color: #aeb4c5;
+  font-size: 12px;
+}
+
+.weather-city-main > strong {
+  font-size: 39px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.weather-city-footer {
+  display: flex;
+  justify-content: space-between;
+  color: #c4c9d7;
+  font-size: 11px;
+}
+
+.weather-source {
+  margin: 23px 0 0;
+  color: #a9afbd;
+  font-size: 10px;
+  text-align: center;
+}
+
+.weather-search {
+  position: absolute;
+  right: 13px;
+  bottom: 20px;
+  left: 13px;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a9afbd;
+  background: #262b3b;
+  font-size: 14px;
+}
+
+.weather-search i {
+  font-style: normal;
+}
+
+.phone-screen[data-app-theme="dark"] .home-indicator {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.calendar-page,
+.calendar-day-page {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+}
+
+.calendar-header {
+  min-height: 60px;
+  padding: 8px 13px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calendar-year-pill,
+.calendar-tools {
+  height: 44px;
+  border: 1px solid #dedede;
+  border-radius: 23px;
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+}
+
+.calendar-year-pill {
+  padding: 0 14px;
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calendar-tools {
+  padding: 0 12px;
+  gap: 17px;
+}
+
+.calendar-tools i {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.calendar-page > h1 {
+  margin: 0;
+  padding: 2px 15px 9px;
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+  height: 27px;
+  padding: 0 4px;
+  border-bottom: 1px solid #e8e8e8;
+  color: #777;
+  font-size: 11px;
+  text-align: center;
+}
+
+.calendar-grid {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: 78px;
+  padding: 0 4px;
+  overflow-y: auto;
+}
+
+.calendar-day,
+.calendar-empty {
+  min-width: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 1px 0;
+  color: #111;
+  background: #fff;
+}
+
+.calendar-day strong {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.calendar-day i {
+  width: 5px;
+  height: 5px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #8f4bb9;
+}
+
+.calendar-day span {
+  width: 100%;
+  margin-top: 2px;
+  padding: 2px 1px;
+  border-radius: 5px;
+  overflow: hidden;
+  color: #fff;
+  background: #a077bd;
+  font-size: 7px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-day:disabled {
+  opacity: 1;
+}
+
+.calendar-bottom {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  bottom: 13px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.calendar-bottom button {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid #dedede;
+  border-radius: 23px;
+  color: #111;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+}
+
+.calendar-bottom span {
+  padding: 12px 18px;
+  border: 1px solid #dedede;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.calendar-week-strip {
+  height: 60px;
+  padding: 2px 4px 5px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.calendar-week-strip span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 24px;
+  font-size: 10px;
+}
+
+.calendar-week-strip strong {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.calendar-week-strip .is-selected {
+  color: #fff;
+  background: #111;
+}
+
+.calendar-selected-heading {
+  padding: 11px 12px 9px;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: center;
+}
+
+.calendar-selected-heading h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.calendar-selected-heading p {
+  margin: 4px 0 0;
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.calendar-timeline {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 10px 78px 52px;
+}
+
+.calendar-hour {
+  position: relative;
+  height: 50px;
+  color: #8a8a8a;
+  font-size: 10px;
+}
+
+.calendar-hour > span {
+  position: absolute;
+  left: -42px;
+}
+
+.calendar-hour > i {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e8e8e8;
+}
+
+.calendar-event-card {
+  position: relative;
+  z-index: 2;
+  margin: -4px 0 6px;
+  padding: 10px 12px;
+  border-left: 4px solid #8e429d;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #eadced;
+}
+
+.calendar-event-card strong {
+  font-size: 14px;
+}
+
+.calendar-event-card span {
+  color: #5e4664;
+  font-size: 11px;
+}
+
+.baemin-page {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: #151515;
+  background: #fff;
+}
+
+.baemin-home-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.baemin-hero {
+  min-height: 203px;
+  flex: 0 0 auto;
+  padding: 12px 14px 17px;
+  color: #fff;
+  background: #221071;
+}
+
+.baemin-top-icons {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.baemin-top-icons button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+}
+
+.baemin-hero h1 {
+  margin: 21px 0 10px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.baemin-hero > button {
+  height: 35px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 17px;
+  color: #fff;
+  background: #7b72ef;
+  font-size: 11px;
+}
+
+.baemin-content {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 72px;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+  transform: translateY(-13px);
+}
+
+.baemin-category-tabs {
+  height: 47px;
+  padding: 0 7px;
+  border-bottom: 1px solid #ededed;
+  display: grid;
+  grid-template-columns: 42px 42px 42px 42px 1fr;
+  align-items: center;
+  gap: 4px;
+}
+
+.baemin-category-tabs button {
+  height: 43px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font-size: 11px;
+}
+
+.baemin-category-tabs button.is-active {
+  border-bottom-color: #221071;
+  font-weight: 700;
+}
+
+.baemin-category-grid {
+  padding: 12px 8px 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 11px 3px;
+}
+
+.baemin-category-grid button {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  font-size: 9px;
+}
+
+.baemin-category-grid i {
+  width: 45px;
+  height: 45px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.baemin-more-button,
+.baemin-history-card {
+  margin: 5px 13px;
+  border: 0;
+  border-radius: 14px;
+  background: #f4f4f6;
+  font-size: 12px;
+}
+
+.baemin-more-button {
+  width: calc(100% - 26px);
+  height: 39px;
+}
+
+.baemin-store-row {
+  padding: 8px 13px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+}
+
+.baemin-store-row span {
+  flex: 0 0 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+}
+
+.baemin-store-row i {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.baemin-history-card {
+  width: calc(100% - 26px);
+  height: 61px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.baemin-history-card span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.baemin-history-card small {
+  color: #777;
+  font-size: 9px;
+}
+
+.baemin-history-card strong {
+  font-size: 13px;
+}
+
+.baemin-history-card b {
+  font-size: 21px;
+}
+
+.baemin-bottom-nav {
+  position: absolute;
+  z-index: 5;
+  right: 10px;
+  bottom: 11px;
+  left: 10px;
+  height: 55px;
+  padding: 3px 6px;
+  border: 1px solid #dedede;
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.baemin-bottom-nav button {
+  border: 0;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  font-size: 8px;
+}
+
+.baemin-bottom-nav button span {
+  font-size: 17px;
+}
+
+.baemin-bottom-nav button.is-active {
+  background: #e9e9e9;
+  font-weight: 700;
+}
+
+.baemin-orders-page,
+.baemin-order-detail {
+  overflow-y: auto;
+  background: #f5f5f6;
+}
+
+.baemin-orders-header {
+  height: 57px;
+  padding: 8px 14px;
+  display: grid;
+  grid-template-columns: 40px 1fr 50px;
+  align-items: center;
+  background: #fff;
+}
+
+.baemin-orders-header button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  font-size: 26px;
+  background: transparent;
+}
+
+.baemin-orders-header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.baemin-orders-header span {
+  font-size: 10px;
+  text-align: right;
+}
+
+.baemin-order-tabs {
+  height: 47px;
+  border-bottom: 1px solid #e7e7e7;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  text-align: center;
+}
+
+.baemin-order-tabs strong,
+.baemin-order-tabs span {
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+}
+
+.baemin-order-tabs strong {
+  border-bottom-color: #111;
+}
+
+.baemin-filters {
+  padding: 10px 12px;
+  display: flex;
+  gap: 6px;
+  background: #f5f5f6;
+}
+
+.baemin-filters span {
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  font-size: 10px;
+}
+
+.baemin-order-list {
+  padding: 0 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.baemin-order-card {
+  padding: 14px;
+  border: 0;
+  border-radius: 17px;
+  color: #151515;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.baemin-order-top {
+  display: grid;
+  grid-template-columns: 45px 1fr auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.baemin-order-top i,
+.baemin-detail-card > i {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-style: normal;
+  font-weight: 750;
+}
+
+.baemin-order-top span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.baemin-order-top strong {
+  font-size: 14px;
+}
+
+.baemin-order-top small {
+  color: #8a8a8a;
+  font-size: 9px;
+}
+
+.baemin-order-top em {
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: #f1f1f1;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.baemin-order-card > p {
+  margin: 12px 0 11px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.baemin-order-status {
+  display: flex;
+  justify-content: space-between;
+  color: #747474;
+  font-size: 10px;
+}
+
+.baemin-order-status b {
+  color: #251374;
+}
+
+.baemin-detail-card {
+  margin: 18px 13px;
+  padding: 22px 17px;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+.baemin-detail-card > i {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 9px;
+}
+
+.baemin-detail-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.baemin-detail-card p {
+  color: #888;
+  font-size: 11px;
+}
+
+.baemin-detail-card ul {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.baemin-detail-card li {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.baemin-detail-card em {
+  color: #777;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.baemin-detail-card button {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: 13px;
+  color: #fff;
+  background: #251374;
+}
+
+.gallery-v2-page {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+  background: #111;
+}
+
+.gallery-v2-header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  min-height: 112px;
+  padding: 10px 13px 8px;
+  background: rgba(24, 24, 24, 0.58);
+}
+
+.gallery-v2-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.gallery-v2-title-row h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.gallery-v2-title-row p {
+  margin: 2px 0 0;
+  font-size: 11px;
+}
+
+.gallery-v2-title-row > span {
+  display: flex;
+  gap: 7px;
+}
+
+.gallery-v2-title-row button {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  color: #fff;
+  background: rgba(60, 60, 60, 0.6);
+  font-size: 11px;
+}
+
+.gallery-collection-tabs {
+  margin-top: 8px;
+  padding: 3px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.gallery-collection-tabs button {
+  height: 30px;
+  border: 0;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.76);
+  background: transparent;
+  font-size: 10px;
+}
+
+.gallery-collection-tabs button.is-active {
+  color: #111;
+  background: #fff;
+  font-weight: 700;
+}
+
+.gallery-collection-tabs b {
+  font-weight: 500;
+}
+
+.gallery-v2-scroll {
+  height: 100%;
+  padding: 114px 2px 76px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.gallery-v2-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.gallery-v2-grid button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #272727;
+}
+
+.gallery-v2-grid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.gallery-v2-bottom {
+  position: absolute;
+  z-index: 6;
+  right: 13px;
+  bottom: 9px;
+  left: 13px;
+  height: 48px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 25px;
+  display: grid;
+  grid-template-columns: 42px repeat(4, 1fr);
+  align-items: center;
+  background: rgba(64, 64, 64, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+.gallery-v2-bottom button,
+.gallery-v2-bottom span,
+.gallery-v2-bottom strong {
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.gallery-v2-bottom button {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.gallery-v2-bottom button svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+.gallery-v2-bottom strong {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.gallery-video-badge {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+}
+
+.gallery-video-badge i {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #fff;
+}
+
+.gallery-v2-grid button {
+  position: relative;
+}
+
+.media-viewer video {
+  display: block;
+  width: auto;
+  max-width: min(100%, 650px);
+  height: auto;
+  max-height: calc(100vh - 130px);
+  object-fit: contain;
+  background: #000;
+}
+
+/* Baemin p1 layout revision */
+.baemin-orders-page,
+.baemin-home-v3 .baemin-sheet-v3 {
+  scrollbar-width: none;
+}
+
+.baemin-orders-page::-webkit-scrollbar,
+.baemin-home-v3 .baemin-sheet-v3::-webkit-scrollbar {
+  display: none;
+}
+
+.baemin-home-v3 {
+  display: flex;
+  flex-direction: column;
+  background: #dff8ef;
+}
+
+.baemin-hero-v3 {
+  position: relative;
+  height: 205px;
+  flex: 0 0 auto;
+  padding: 12px 16px 0;
+  overflow: hidden;
+  background: #dff8ef;
+}
+
+.baemin-search-v3 {
+  height: 45px;
+  padding: 0 14px 0 18px;
+  border: 2px solid #181818;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  font-size: 13px;
+}
+
+.baemin-search-v3 i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.baemin-promo-v3 {
+  position: relative;
+  padding-top: 18px;
+}
+
+.baemin-promo-v3 h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.baemin-promo-v3 button {
+  height: 35px;
+  margin-top: 10px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #151515;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.baemin-club-art {
+  position: absolute;
+  top: 15px;
+  right: -5px;
+  width: 118px;
+  height: 112px;
+}
+
+.baemin-card-shape {
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  width: 68px;
+  height: 78px;
+  border: 3px solid #75c8e8;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #4d99d8;
+  background: #c9eeff;
+  transform: rotate(9deg);
+  box-shadow: 5px 6px 0 rgba(47, 126, 171, 0.16);
+}
+
+.baemin-card-shape i {
+  font-size: 41px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.baemin-club-art svg {
+  position: absolute;
+  right: 51px;
+  bottom: 0;
+  width: 61px;
+  height: 77px;
+}
+
+.baemin-sheet-v3 {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 93px;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+}
+
+.baemin-season-pill {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  padding: 3px 10px;
+  border: 1px solid #111;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 9px;
+  transform: translateX(-50%);
+}
+
+.baemin-category-tabs-v3 {
+  height: 54px;
+  padding: 0 9px;
+  display: grid;
+  grid-template-columns: 47px 47px 47px 47px 1fr;
+  gap: 2px;
+}
+
+.baemin-category-tabs-v3 button {
+  font-size: 14px;
+}
+
+.baemin-primary-grid,
+.baemin-promo-grid {
+  padding: 9px 7px 4px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 2px;
+}
+
+.baemin-primary-grid button,
+.baemin-promo-grid button {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  font-size: 11px;
+}
+
+.baemin-primary-grid i {
+  width: 58px;
+  height: 58px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: #f7f7f7;
+}
+
+.baemin-primary-grid svg {
+  width: 42px;
+  height: 42px;
+}
+
+.baemin-promo-grid i {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #111;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+}
+
+.baemin-more-v3 {
+  width: 100%;
+  height: 43px;
+  margin-top: 4px;
+  border: 0;
+  border-top: 7px solid #f5f5f6;
+  color: #222;
+  background: #fff;
+  font-size: 13px;
+}
+
+.baemin-store-v3 {
+  padding: 10px 8px 6px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.baemin-store-v3::-webkit-scrollbar {
+  display: none;
+}
+
+.baemin-store-v3 > span {
+  position: relative;
+  flex: 0 0 61px;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+}
+
+.baemin-store-v3 em {
+  position: absolute;
+  top: -2px;
+  z-index: 2;
+  padding: 2px 4px;
+  border-radius: 8px;
+  color: #275588;
+  background: #e8f1ff;
+  font-size: 6px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.baemin-store-v3 i {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.baemin-store-v3 small {
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+.baemin-countdown-v3 {
+  position: absolute;
+  z-index: 7;
+  right: 18px;
+  bottom: 70px;
+  left: 18px;
+  height: 53px;
+  padding: 0 11px 0 16px;
+  border: 1px solid #ee9b9f;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #222;
+  background: #fff0f0;
+  font-size: 11px;
+}
+
+.baemin-countdown-v3 b {
+  padding: 5px 8px;
+  border-radius: 8px;
+  color: #fff;
+  background: #151515;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.baemin-countdown-v3 i {
+  font-size: 18px;
+  font-style: normal;
+}
+
+.baemin-bottom-v3 {
+  bottom: 10px;
+  height: 56px;
 }
