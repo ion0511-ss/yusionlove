@@ -14730,15 +14730,17 @@ function preloadDeferredMedia() {
   if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "")) return;
   window.setTimeout(() => {
     try {
-      const music = ensureMusicAudio();
-      music.preload = "auto";
-      music.load();
-    } catch {}
-    try {
       const callAudio = ensureWuCallAudio();
       callAudio.preload = "auto";
       callAudio.load();
     } catch {}
+    window.setTimeout(() => {
+      try {
+        const music = ensureMusicAudio();
+        music.preload = "auto";
+        music.load();
+      } catch {}
+    }, 1200);
   }, 500);
 }
 
