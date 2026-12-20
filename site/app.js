@@ -71,21 +71,21 @@ const hiddenPhotoSources = Array.from({ length: 11 }, (_, index) => `assets/phot
 const hiddenPhotos = [
   ...hiddenPhotoSources.map((src, index) => ({
     src,
-    thumb: src,
+    thumb: embeddedImage(`hiddenPhoto${String(index + 1).padStart(2, "0")}`, src.replace("/photos-hidden/", "/photos-hidden/thumbs/")),
     title: `禁止偷看 ${String(index + 1).padStart(2, "0")}`,
     detail: "禁止偷看照片集",
     caption: `禁止偷看 ${String(index + 1).padStart(2, "0")}`,
   })),
   {
     src: "assets/photos-hidden/hidden-12.jpg",
-    thumb: "assets/photos-hidden/hidden-12.jpg",
+    thumb: embeddedImage("hiddenPhoto12", "assets/photos-hidden/thumbs/hidden-12.jpg"),
     title: "禁止偷看 12",
     detail: "禁止偷看照片集",
     caption: "禁止偷看 12",
   },
   {
     src: "assets/photos-hidden/hidden-video.mp4",
-    thumb: "assets/photos-hidden/hidden-video-thumb.jpg",
+    thumb: embeddedImage("hiddenVideoThumb", "assets/photos-hidden/hidden-video-thumb.jpg"),
     title: "禁止偷看视频",
     detail: "禁止偷看照片集",
     caption: "禁止偷看视频",
