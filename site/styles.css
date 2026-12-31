@@ -5677,7 +5677,7 @@ button.naver-search-row span {
 
 @media (max-width: 540px) {
   :root {
-    --phone-width: 370px;
+    --phone-width: 314px;
     --phone-height: min(760px, calc(100dvh - 80px));
   }
 
@@ -5694,7 +5694,7 @@ button.naver-search-row span {
   }
 
   .phone {
-    width: min(var(--phone-width), calc(100vw - 12px));
+    width: min(var(--phone-width), calc(100vw - 46px));
     height: var(--phone-height);
     border: 8px solid #171717;
     border-radius: 49px;
